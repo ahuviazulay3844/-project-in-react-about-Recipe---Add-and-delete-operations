@@ -1,0 +1,17 @@
+img{
+    width: 250px;
+}
+ul{
+display: flex;       /* גורם לפריטים להסתדר בשורה */
+  flex-wrap: wrap;     /* אם אין מקום, המתכונים ירדו שורה בצורה מסודרת */
+  gap: 20px;           /* רווח בין מתכון למתכון */
+  list-style: none;    /* מבטל את הנקודות של הרשימה */
+  padding: 0;
+  justify-content: center; /* ממרכז את המתכונים למרכז המסך */
+}
+li {
+    width: 300px;        /* מגדיר רוחב קבוע לכל כרטיס מתכון */
+    border: 1px solid #ddd;
+    padding: 10px;
+    border-radius: 8px;
+  }
