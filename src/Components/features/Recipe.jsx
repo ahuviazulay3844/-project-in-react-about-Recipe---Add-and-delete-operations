@@ -1,17 +1,29 @@
-import './recipe.css' 
 import { useDispatch } from "react-redux";
 import { deleteRecipe } from "./recipeSlice";
 
-function Recipe (props){  
-let dis = useDispatch(); // יוזדיספץ מחזיר  משתנה שהוא פונקציה המצפה לקבל אקשן, שיישלח אל הרדוסר
-let r = props.recipe
-    return(
-        <>
-        <h2>{r.name}</h2>
-        <img src={r.image}></img>
-        <button onClick={() => dis(deleteRecipe(r.id))}>מחק מתכון</button>
 
-        </>
-    )
+function Recipe(props) {
+  let dis = useDispatch();
+  let r = props.recipe;
 
-}export default Recipe;
+  return (
+    /* הוספת ה-className שתואם ל-CSS הכהה והנקי שלנו */
+    <div className="recipe-card">
+      <img src={r.image} alt={r.name} className="recipe-image" />
+      
+      <div className="recipe-content">
+        <h2 className="recipe-title">{r.name}</h2>
+        
+        {/* כפתור מחיקה מעוצב */}
+        <button 
+          className="btn-danger" 
+          onClick={() => dis(deleteRecipe(r.id))}
+        >
+          מחק מתכון
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export default Recipe;

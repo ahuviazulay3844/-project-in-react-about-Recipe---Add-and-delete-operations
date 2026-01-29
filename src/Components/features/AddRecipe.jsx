@@ -4,51 +4,47 @@ import {  useDispatch } from "react-redux";
 
 function RecipeForm() {
 
-  let dis = useDispatch(); // יוזדיספץ מחזיר  משתנה שהוא פונקציה המצפה לקבל אקשן, שיישלח אל הרדוסר
+  const dis = useDispatch(); // dispatch function
   const [newRecipe, setRecipe] = useState({});
 
   const addR = (e) => {
     e.preventDefault();
-    console.log("המתכון שנשלח:", newRecipe);
-    dis(addRecipe(newRecipe));
+    const recipeWithId = { id: Date.now(), ...newRecipe };
+    console.log("המתכון שנשלח:", recipeWithId);
+    dis(addRecipe(recipeWithId));
+    // reset form
+    setRecipe({});
+    e.target.reset();
   };
 
-
   const save = (e) => {
-    let inputName = e.target.name;
-    let copy = { ...newRecipe, [inputName]: e.target.value };
-    setRecipe(copy);
-
-    // = e.target.value);
+    const inputName = e.target.name;
+    const value = e.target.type === 'number' ? (e.target.value === '' ? '' : Number(e.target.value)) : e.target.value;
+    setRecipe(prev => ({ ...prev, [inputName]: value }));
   };
 
   return (
-    <form onSubmit={addR}>
-      <div>
-        <label>
-          Recipe Name:
-          <input type="text" name="name" onChange={save} />
-        </label>
+    <form className="recipe-form" onSubmit={addR}>
+      <h3>הוספת מתכון</h3>
+      <div className="form-row">
+        <label>Recipe Name:</label>
+        <input type="text" name="name" onChange={save} required minLength={3} />
       </div>
-      <div>
-        <label>
-          Preparation Time (Minutes):
-          <input type="number" name="prepTimeMinutes" onChange={save} />
-        </label>
+      <div className="form-row">
+        <label>Preparation Time (Minutes):</label>
+        <input type="number" name="prepTime" onChange={save} min={1} />
       </div>
-      <div>
-        <label>
-          Difficulty:
-          <input type="text" name="difficulty" onChange={save} />
-        </label>
+      <div className="form-row">
+        <label>Difficulty:</label>
+        <input type="text" name="difficulty" onChange={save} />
       </div>
-      <div>
-        <label>
-          Image URL:
-          <input type="text" name="image" onChange={save} />
-        </label>
+      <div className="form-row">
+        <label>Image URL:</label>
+        <input type="text" name="image" onChange={save} />
       </div>
-      <button type="submit">Add Recipe</button>
+      <div className="form-actions">
+        <button type="submit" className="btn-primary">Add Recipe</button>
+      </div>
     </form>
   );
 }

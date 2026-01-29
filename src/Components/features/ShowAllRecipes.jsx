@@ -10,9 +10,11 @@ function ShowAllRecipes()
     return(
         <>
         <ul>
-           {arrRecipes.map(item =><li>
-            <Recipe recipe ={item}></Recipe>
-           </li>)}
+                     {arrRecipes.map((item, idx) => (
+                         <li key={item.id ?? item._id ?? idx}>
+                             <Recipe recipe={item} />
+                         </li>
+                     ))}
         </ul>
         </>
     )

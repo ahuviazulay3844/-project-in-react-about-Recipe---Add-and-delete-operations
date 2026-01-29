@@ -1,16 +1,96 @@
-# React + Vite
+# פרויקט מתכונים — Add & Delete (React + Redux)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+תיאור מהיר
 
-Currently, two official plugins are available:
+דרישות מוקדמות
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+התקנה והרצה
+```bash
+# התקנת חבילות
+npm install
 
-## React Compiler
+# הרצת סביבת פיתוח (Vite)
+npm run dev
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+# או אם משתמשים ב־yarn
+# yarn
+# yarn dev
+```
 
-## Expanding the ESLint configuration
+תיקיית הפרויקט ושימוש מהיר
+	- `AddRecipe.jsx` — טופס להוספת מתכון (הטופס מוסיף עכשיו id אוטומטי ומשתמש ב־state מקומי).
+	- `ShowAllRecipes.jsx` — מציג את כל המתכונים (מוסיף `key` לפריטים ברשימה).
+	- `Recipe.jsx` — כרטיס מתכון (תמונה, כותרת, זמן הכנה וכפתור מחיקה).
+	- `Dialog.jsx` — קומפוננטת דיאלוג פשוטה שמשתמשת ב־`children` ל־3 אזורים.
+	- `recipeSlice.jsx` — slice של Redux לניהול רשימת המתכונים.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+עיצוב
+
+בדיקות ולידציה (רעיונות למטלה)
+
+נקודות לשיפור וטיולים הבאים
+
+קישורים מועילים
+
+# פרויקט מתכונים — Add & Delete (React + Redux)
+
+## תיאור
+פרויקט תרגול ב‑React המציג רשימת כרטיסי מתכונים (Recipe Cards), מאפשר הוספה ומחיקה של מתכונים באמצעות טופס, ומשתמש ב‑Redux לניהול המצב.
+
+## דרישות מערכת
+- Node.js (16+) ו‑npm או yarn
+- סביבה לפיתוח מבוססת Vite
+
+## התקנה והרצה
+להתקנת התלויות ולהרצת סביבת הפיתוח יש להריץ:
+
+```bash
+npm install
+npm run dev
+```
+
+לביצוע build פרודקשן:
+
+```bash
+npm run build
+npm run preview
+```
+
+## מבנה הקוד ותיאור קבצים מרכזיים
+- `src/App.jsx` — רכיב השורש; מכיל את מבנה ה‑layout הכולל `Dialog`ים, `RecipeForm` ורשימת המתכונים (`ShowAllRecipes`).
+- `src/Components/features/AddRecipe.jsx` — טופס להוספת מתכון; יוצר מזהה (`id`) אוטומטי בעת שליחה ושולח את הנתונים ל‑Redux.
+- `src/Components/features/ShowAllRecipes.jsx` — מפיק את רשימת המתכונים מה‑Redux ומציג כל פריט כ־`<Recipe />` בתוך `li` עם `key` ייחודי.
+- `src/Components/features/Recipe.jsx` — רכיב כרטיס מתכון; מציג תמונה, כותרת, מטא נתונים (לדוגמה: זמן הכנה, דרגת קושי) וכפתור מחיקה המפעיל אקשן Redux.
+- `src/Components/features/Dialog.jsx` — קומפוננטת דיאלוג גנרית שמקבלת `children` לתצוגת אזורים שונים; ניתן להרחיב ל‑Portal ולשפר נגישות.
+- `src/Components/features/recipeSlice.jsx` — Slice של Redux המכיל אקשנים ומפשט את הלוגיקה של הוספה/מחיקה ועדכון רשימת המתכונים.
+- `src/Components/features/recipe.css` ו‑`src/App.css` — קבצי סגנון לאזורי הכרטיסים, טופס ו‑layout.
+
+## בדיקות ופונקציונליות מקומית
+- הוספת מתכון: בעת שליחה של הטופס, אובייקט המתכון מודפס בקונסול (F12) והוא מתווסף לרשימת ה‑Redux.
+- מחיקת מתכון: לחיצה על כפתור המחיקה מסירה את הפריט מהממשק ומה‑Redux.
+- מפתחות ברשימות: כל פריט ברשימה מוגדר עם `key` ייחודי (עדיפות לשימוש ב‑`id` ולא באינדקס).
+
+## ולידציה
+הטופס ניתן לשדרוג באמצעות `react-hook-form` או `Formik` עבור ולידציה ברמת לקוח. דוגמאות לבדיקה שניתן ליישם:
+
+- required: שדות חובה כגון `name`.
+- minLength / min value: וידוא אורך מינימלי או ערך מינימלי לשדות מתאימים.
+- pattern: בדיקת פורמט ל‑URL או לכתובת אימייל.
+
+בחלק מהגרסאות של הפרויקט הוכנסו בדיקות ולידציה באמצעות `react-hook-form` והוגדרו בדיקות בסיסיות כגון required ומחסומים על ערכים.
+
+## שיפורים מומלצים
+- הוספת תמונת ברירת מחדל (placeholder) עבור פריטים ללא תמונה.
+- שיפור הנגישות של `Dialog` (role, aria-modal, focus trap ו‑ESC לסגירה).
+- שמירה ב‑localStorage באמצעות `useLocalStorage` לשמירת המתכונים בין סשנים.
+- הוספת בדיקות יחידה בעזרת Jest ו‑React Testing Library לאימות התרחישים העיקריים.
+
+## קישורים מועילים
+- React DevTools: https://react.dev/link/react-devtools
+- אזהרת מפתחות ברשימות: https://react.dev/link/warning-keys
+
+---
+
+הקובץ `README.md` נערך כדי לתאר בצורה פורמלית את מבנה הפרויקט, הפעולות וההמלצות לשדרוג.
+
+
